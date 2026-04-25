@@ -1,0 +1,178 @@
+PetBot - guia pratico de uso
+
+Observacao: este guia foi preservado da versao inicial do projeto e
+atualizado para refletir a organizacao atual, com scripts dentro da
+pasta `scripts/`.
+
+1. O que e o projeto
+
+PetBot e um chatbot em Prolog (SWI-Prolog) para recomendar pets com base nas respostas do usuario.
+O fluxo continua academico e separado em arquivos:
+- perguntas e opcoes do questionario
+- regras de score, alertas e vetos
+- exibicao ASCII
+- testes de cenarios
+
+O bot roda no terminal e agora aceita entrada sem ponto final.
+
+Exemplos de entrada aceitos:
+- nome: Rafael
+- nome: rafael
+- nome: RAFAEL
+- respostas: 1
+- respostas: 2
+- respostas: 3
+- respostas: 1.
+- respostas: 2.
+
+
+2. Estrutura do projeto
+
+- petbot.pl
+  Fluxo principal do chatbot, leitura do usuario, ranking e exibicao do resultado.
+
+- pet_base_dados.pl
+  Perguntas, opcoes, pets cadastrados, regras `ideal/5`, `alerta/5` e `veto/5`.
+
+- pet_ascii.pl
+  Desenhos ASCII usados na exibicao final.
+
+- pet_testes.pl
+  Cenarios prontos para validar o comportamento do ranking.
+
+- scripts/run_swipl.ps1
+  Script auxiliar que procura o `swipl.exe` no PATH ou no caminho padrao do Windows.
+
+- scripts/start_petbot.bat
+  Inicia o chatbot sem exigir que `swipl` esteja no PATH.
+
+- scripts/start_testes.bat
+  Executa os testes sem exigir que `swipl` esteja no PATH.
+
+- configurar_swipl_path_usuario.ps1
+  Script opcional para adicionar `C:\Program Files\swipl\bin` ao PATH do usuario.
+
+- .vscode/tasks.json
+  Tasks prontas para rodar o PetBot e os testes no VS Code.
+
+
+3. Forma mais facil de rodar no VS Code
+
+Opcao A - pela task do VS Code
+- Abra a pasta do projeto no VS Code.
+- Pressione `Ctrl+Shift+P`.
+- Procure por `Tasks: Run Task`.
+- Escolha uma das tasks:
+  - `PetBot: Rodar chatbot`
+  - `PetBot: Rodar testes`
+  - `PetBot: Abrir SWI-Prolog com projeto`
+
+Opcao B - pelo terminal do VS Code
+- No terminal, rode:
+  - `.\scripts\start_petbot.bat`
+- Para testes:
+  - `.\scripts\start_testes.bat`
+
+Esses scripts funcionam mesmo quando o comando `swipl` nao e reconhecido no PowerShell, desde que o SWI-Prolog esteja instalado no caminho padrao:
+- `C:\Program Files\swipl\bin\swipl.exe`
+
+
+4. Rodando direto no SWI-Prolog
+
+Se o comando `swipl` estiver no PATH:
+- `swipl -s petbot.pl`
+- depois, dentro do Prolog:
+  - `main.`
+
+Para os testes:
+- `swipl -s pet_testes.pl`
+- depois:
+  - `rodar_testes.`
+
+Se o `swipl` nao estiver no PATH, use o executavel completo:
+- `"C:\Program Files\swipl\bin\swipl.exe" -s petbot.pl`
+- depois:
+  - `main.`
+
+Para testes:
+- `"C:\Program Files\swipl\bin\swipl.exe" -s pet_testes.pl`
+- depois:
+  - `rodar_testes.`
+
+
+5. Rodando pelos scripts auxiliares
+
+Chatbot:
+- `.\scripts\start_petbot.bat`
+
+Testes:
+- `.\scripts\start_testes.bat`
+
+Abrir REPL do SWI-Prolog com o projeto carregado:
+- `powershell -ExecutionPolicy Bypass -File .\scripts\run_swipl.ps1 repl`
+
+Rodar o chatbot pelo helper PowerShell:
+- `powershell -ExecutionPolicy Bypass -File .\scripts\run_swipl.ps1 petbot`
+
+Rodar os testes pelo helper PowerShell:
+- `powershell -ExecutionPolicy Bypass -File .\scripts\run_swipl.ps1 testes`
+
+Observacao:
+- o script `run_swipl.ps1` tenta usar nesta ordem:
+  1. variavel de ambiente `SWIPL_EXE`
+  2. comando `swipl` no PATH
+  3. `C:\Program Files\swipl\bin\swipl.exe`
+  4. `C:\Program Files (x86)\swipl\bin\swipl.exe`
+
+
+6. Como corrigir o problema de PATH do swipl
+
+Se `swipl` nao for reconhecido no PowerShell, voce tem tres opcoes:
+
+Opcao 1 - usar os scripts do projeto
+- `.\scripts\start_petbot.bat`
+- `.\scripts\start_testes.bat`
+
+Opcao 2 - usar o script opcional deste projeto
+- rode:
+  - `powershell -ExecutionPolicy Bypass -File .\configurar_swipl_path_usuario.ps1`
+- depois feche e abra novamente o PowerShell ou o VS Code.
+
+Opcao 3 - ajustar manualmente o PATH do Windows
+- adicione esta pasta ao PATH do usuario:
+  - `C:\Program Files\swipl\bin`
+
+
+7. Como usar o chatbot
+
+- Execute o PetBot.
+- Digite seu nome normalmente, sem ponto final.
+- Responda cada pergunta com o numero da opcao.
+- Pode digitar `1`, `2`, `3` ou tambem `1.`, `2.`, `3.`.
+- No final o bot mostra:
+  - melhor recomendacao
+  - pontuacao
+  - pontos positivos
+  - alertas
+  - vetos
+  - top sugestoes
+
+
+8. Como rodar os testes
+
+Pelo script:
+- `.\scripts\start_testes.bat`
+
+Pelo SWI-Prolog:
+- carregue `pet_testes.pl`
+- rode `rodar_testes.`
+
+Os testes usam perfis prontos e mostram o pet melhor ranqueado, score, alertas e vetos.
+
+
+9. Observacoes tecnicas desta versao
+
+- O bot nao depende mais de `read/1` para nome e respostas do questionario.
+- A leitura foi trocada por leitura de linha, evitando o travamento em `|:` esperando ponto final.
+- Os avisos de `discontiguous` foram tratados em `pet_base_dados.pl` sem mudar a logica do projeto.
+- A estrutura geral do trabalho foi preservada.

@@ -1,0 +1,92 @@
+RESULTADO ATUAL DOS TESTES DO PETBOT
+
+Comando usado:
+swipl -q -s pet_testes.pl -g rodar_testes -t halt
+
+Ambiente validado:
+SWI-Prolog 10.1.5 for x64-win64
+
+================================
+Teste: apartamento_silencioso
+================================
+Melhor pet: Peixe betta
+Grupo ASCII: peixe
+Score: 16
+Resumo: Boa opcao para quem quer um pet silencioso e de observacao, sem expectativa de colo.
+Positivos principais:
+  - Funciona bem em espacos pequenos.
+  - Nao ocupa area de circulacao da casa.
+  - Demanda menos interacao direta do que mamiferos e aves.
+  - Nao depende de companhia humana o tempo inteiro.
+  - Nao envolve pelos ou penas.
+  - E uma opcao silenciosa.
+  - Pet de observacao, nao de colo.
+  - Pode caber em custo baixo ou medio se montado com responsabilidade.
+  - Aquario correto ainda pede equipamento e rotina.
+Alertas:
+  - Muita gente subestima a manutencao correta de peixes.
+  - Aquario limpo exige rotina e monitoramento.
+Vetos:
+  - nenhum
+
+================================
+Teste: familia_quintal_ativa
+================================
+Melhor pet: Cachorro de alta energia (Border Collie / Pastor / SRD muito ativo)
+Grupo ASCII: cachorro
+Score: 28
+Resumo: Excelente so para quem realmente tem tempo, treino e vontade de gastar energia com o pet.
+Positivos principais:
+  - Espaco e rotina ativa fazem muita diferenca.
+  - Pede area util e enriquecimento constantes.
+  - Sem tempo de tutor tende a sofrer bastante.
+  - Longos periodos sozinho costumam ser ruins.
+  - Combina apenas com tutor realmente ativo.
+  - Treino e trabalho mental sao muito importantes aqui.
+  - Ajuda bastante ja saber lidar com rotina e estimulo.
+  - E pet para convivencia intensa.
+Alertas:
+  - nenhum
+Vetos:
+  - nenhum
+
+================================
+Teste: quintal_com_aves
+================================
+Melhor pet: Cachorro de familia e porte maior (Golden / Labrador / SRD familiar)
+Grupo ASCII: cachorro
+Score: 21
+Resumo: Muito bom para quem tem espaco, gosta de interacao e topa gasto e rotina maiores.
+Positivos principais:
+  - Espaco ajuda bastante para porte e energia.
+  - Porte maior pede mais area util.
+  - Cao desse perfil precisa de convivencia de verdade.
+  - Perfis familiares costumam funcionar bem com criancas supervisionadas.
+  - Combina com quem quer um pet bem presente.
+  - Passeio, brincadeira e estimulo sao essenciais.
+  - O manejo costuma pedir mais orcamento.
+Alertas:
+  - nenhum
+Vetos:
+  - nenhum
+
+================================
+Teste: apartamento_afeto_moderado
+================================
+Melhor pet: Gato adulto tranquilo (SRD / adulto calmo)
+Grupo ASCII: gato
+Score: 17
+Resumo: Boa pedida para quem quer companhia, pouco barulho e mais independencia.
+Positivos principais:
+  - Gatos adultos costumam se adaptar bem a ambientes internos.
+  - Nao exige tanto espaco quanto um cao maior.
+  - Combina com rotinas menos folgadas.
+  - Tolera melhor periodos sozinho do que muitos outros pets.
+  - Combina com quem nao quer um pet extremamente carente.
+  - E um pet relativamente silencioso.
+  - Brinquedos e enriquecimento em casa costumam ajudar bastante.
+  - O custo tende a ficar entre baixo e medio.
+Alertas:
+  - nenhum
+Vetos:
+  - nenhum
