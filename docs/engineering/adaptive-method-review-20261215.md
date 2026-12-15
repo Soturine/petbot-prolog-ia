@@ -20,3 +20,7 @@ Before material discovery, development, audit, correction or promotion inspect a
 ## Research leads (recheck at adoption)
 - https://agilealliance.org/glossary/atdd/
 - https://standards.ieee.org/ieee/29119-4/7500/
+
+## Proportional legacy qualification (NOT_RUN)
+
+Map the existing Prolog predicates and knowledge base to the original academic objective. A fictional adoption query with two compatible pets may return either valid ordering unless the rules prescribe priority; an explicit veto must never be outweighed by incidental score. Compare equivalent query order, missing answer, tie and contradictory evidence against independently derived expected facts. Inspect actual SWI-Prolog results when authorized. Keep explanation and inference distinct; record rule revision/query/result and limitations. No new inference engine, broad redesign or adoption recommendation for real animals is implied.
